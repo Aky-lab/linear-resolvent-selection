@@ -1,4 +1,4 @@
-# A linear resolvent for vanishing discount and viscosity
+# Recovering Hamilton–Jacobi Profiles and Concentration Laws from One Linear Resolvent
 
 [Preprint v1.2](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
 
