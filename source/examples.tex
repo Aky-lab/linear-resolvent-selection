@@ -1,0 +1,90 @@
+\section{A discrete application and a failure mechanism}\label{sec:examples}
+
+\subsection{Reversible finite systems}
+
+Let the number of sites be fixed. Take a real symmetric matrix $A_h$ with
+nonpositive off-diagonal entries, connected interaction graph and smallest
+eigenvalue zero. For $s_h>0$ form $R_h=s_h(A_h+s_hI)^{-1}$. Suppose
+$\min_{ij}(R_h)_{ij}\ge\exp(-C/h)$. Consider the nonlinear system
+\begin{equation}\label{eq:finitegraph}
+      A_h w+h s_h w\log w=0,\qquad w_i>0 ,
+\end{equation}
+with componentwise logarithms. At fixed $h$ existence follows by minimizing
+$\ip{w}{A_h w}+h s_h\sum_i w_i^2(\log w_i-1/2)$ over nonnegative vectors.
+The minimum is negative by testing a small multiple of the ground vector.
+A vanishing component next to a positive one would give a strictly negative
+one-sided derivative. Connectivity gives positivity. Uniqueness follows
+by evaluating at a largest ratio of two positive solutions and reversing
+their roles.
+
+\begin{cor}\label{cor:graph}
+At every site, $-h\log w_i$ equals the right side of
+\eqref{eq:fheight} up to $o(1)$ with $M(\lambda)$ replaced by $R_h$,
+without any normal-well or spatial hypotheses.
+\end{cor}
+\begin{proof}
+Put $z_i=-h\log w_i$. Pairing \eqref{eq:finitegraph} with the positive
+ground vector and with $w$ gives $\min z\le0$ and $\sum z_i w_i^2\ge0$.
+If $\min z=-a$, $a\ge0$, then
+$a\ee^{2a/h}\le\sum_{z_i>0}z_i\ee^{-2z_i/h}\le C h$. Thus
+$W=1+z\ge1-O(h)$ and $\max w_i$ is bounded above and at least one.
+The identity $w=R_h W w$ and the assumed entry bound imply $\max z=O(1)$.
+Also $R_h^{-1}-W\ge0$ since it has nonpositive off-diagonal entries and
+annihilates a positive vector. This follows directly by factoring out that
+vector and summing weighted squares of differences. The semigroup is
+positive by the matrix exponential, shifting the diagonal first.
+With the uniform probability on sites, normalize $w$ in $L^2$, take $P=I$
+and $f$ a single-site indicator. All logarithms are precompact after
+extraction, and $K$ is finite. Theorem~\ref{thm:abstract} applies.
+\end{proof}
+
+For instance take $s_h=1$ and let $A_h$ be a weighted graph Laplacian with
+edge weights $\exp(-d_e/h)$, $d_e>0$, plus a diagonal potential $v_i\ge0$
+of minimum zero, shifted by its lowest eigenvalue. The shift tends to zero.
+Here the off-diagonal rates of $R_h$ are shortest path lengths with edge
+costs $d_e$. To see this, expand the inverse in off-diagonal steps using
+the diagonal of $I+A_h$, bounded above and away from zero. A shortest
+path gives the lower bound. On a walk of length $l$ discard loops, so
+the excess cost over a shortest path is at least
+$(l-m+1)_+\min d_e$, with $m$ the number of sites. The number of walks
+and the inverse diagonal factors cost at most an exponential in $l$,
+absorbed by the geometric tail. On each nonempty subset $S$ the norm
+of the compression tends to $\max_{i\in S}(1+v_i)^{-1}$.
+Thus the answer at site $i$ is $\min_j(v_j+d_{\rm graph}(i,j))$.
+The theorem also covers matrices whose internal blocks remain coupled.
+
+\subsection{Why the image hypothesis cannot simply be dropped}
+
+This example addresses Theorem~\ref{thm:abstract}. It uses a fixed shift
+and therefore does not contradict the vanishing-discount theorem.
+
+On the unit circle choose a smooth nonnegative $u$ with minimum zero,
+$0<\|u'\|_\infty<1/2$, and a point $x$ with $u'(x)\ne0$. Let
+\[
+ V=u+|u'|^2,\quad A_h=-h^2\partial_y^2+V-hu'',\quad
+ R=(I+A_h)^{-1},\quad \psi=\ee^{-u/h}/\|\ee^{-u/h}\|_2 .
+\]
+Then $A_h\psi=u\psi$ and $A_h\ge u$ by the ground-state identity.
+Take $W=1+u$, $P=I$, $K=\T^1$ and $f=\one_{B(x,h)}$.
+The hypotheses \eqref{eq:outer}--\eqref{eq:bound} hold after extraction
+with $a=u(x)$. Indeed the same Harnack argument as in
+Section~\ref{sec:height} gives uniform compactness of $-h\log R f$.
+Comparison with the constant-coefficient resolvent of
+$-h^2\partial_y^2+1-h\|u''\|_\infty$ gives
+\[
+                  r(y)\ge\dist(x,y).
+\]
+For $a_0>0$ periodize the line kernel
+$\exp(-\sqrt{a_0}|y|/h)/(2h\sqrt{a_0})$. This gives the displayed exponent
+and, by a reverse comparison with a large constant, boundedness.
+For any measurable $D$ the form bound
+$R^{-1}\ge1+V-O(h)$ gives $b_R(D)\ge\inf_D V-O(h)$.
+Consequently the liminf of the spectral expression in \eqref{eq:abstract}
+is at least
+\[
+        \min_y\{\dist(x,y)+u(y)+|u'(y)|^2\}>u(x).
+\]
+For $y\ne x$ use the strict Lipschitz bound, and for $y=x$ use
+$u'(x)\ne0$. Compactness makes the inequality strict at the minimum.
+Here $u(K)$ is an interval of positive length. Thus the null-image
+obstruction has real content even for smooth scalar elliptic resolvents.

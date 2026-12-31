@@ -1,0 +1,208 @@
+\section{Fixed-size matrices for isolated wells}\label{sec:finite}
+
+Let $V\in C^2$, $Z=\{x_1,\ldots,x_m\}$, and assume each Hessian is positive
+definite. Put
+\[
+  A_i=(D^2V(x_i)/2)^{1/2},\qquad \kappa_i=\Tr A_i,\qquad
+  D_i=(\det A_i)^{-1/2},\qquad \kappa_*=\min_i\kappa_i .
+\]
+Define unit probes $g_i$ by restricting
+$h^{-d/4}G_i((x-x_i)/\sqrt h)$ to $U_i=B(x_i,(h+\lambda)^{1/4})$ and
+normalizing, with
+\[
+         G_i(y)=(\det A_i/\pi^d)^{1/4}\ee^{-y\cdot A_i y/2}.
+\]
+The sets $U_i$ are disjoint for small $h$. In this section $J e_i=g_i$,
+and for any $t>0$ put
+\[
+                  M(t)=J^*\,t(A+t)^{-1}J .
+\]
+Write $d_i(x)$ for the infimum of the path integral in \eqref{eq:dom}
+over paths from $x_i$ to $x$.
+
+\begin{thm}[All relative scales]\label{thm:finite}
+Use the effective discount from Section~\ref{sec:matrix}.
+For each $i$ form $r_{ij}=-h\log M(\lambda)_{ij}$ and
+$S_i(t)=\{j:r_{ij}\le t\}$. Define
+\begin{equation}\label{eq:fheight}
+       B_i=\inf_{t\ge0}\left\{t+
+              \frac{1}{\|M(\lambda)_{S_i(t)}\|_{\op}}-1\right\}.
+\end{equation}
+Then
+\[
+   z(x_i)=B_i+o(1),\qquad z(x)=\min_i(B_i+d_i(x))+o(1)
+\]
+uniformly. For masses let $a$ be any minimizing nonnegative unit vector for
+\begin{equation}\label{eq:fmass}
+  \ip{a}{(M(h\lambda/2)^{-1}-I)a}
+       +\sum_i a_i^2\log(a_i^2/D_i).
+\end{equation}
+For every fixed $q>0$ one has weakly
+\begin{equation}\label{eq:fq}
+    \rho_q-\frac{\sum_i a_i^q D_i^{1-q/2}\delta_{x_i}}
+                      {\sum_i a_i^q D_i^{1-q/2}}\ \longrightarrow\ 0 .
+\end{equation}
+In particular $\rho_2$ has weights $a_i^2+o(1)$.
+\end{thm}
+
+\subsection{Local estimates}
+For clarity we give the estimates needed to use exact resolvents at
+arbitrarily small shifts. The harmonic approximation \cite{Simon} in the form needed here gives
+\begin{equation}\label{eq:harmonic}
+ E_0=h\kappa_*+o(h),\qquad
+ \ip{v}{Av}\ge h\sum_i(\kappa_i-\kappa_*)\|\one_{U_i}v\|_2^2
+                         -o(h)\|v\|_2^2 .
+\end{equation}
+Also, if $\|v\|_2=1$ and $\ip{v}{Av}=o(h)$, then
+\begin{equation}\label{eq:low}
+ \|v-JJ^*v\|_2=o(1),\quad
+ \Ent(v^2)+\tfrac d2\log h
+ =\sum_i c_i^2\log(c_i^2/D_i)-\tfrac d2(1+\log\pi)+o(1),
+ \qquad c=J^*v .
+\end{equation}
+
+Here are direct proofs. Divide into fixed disjoint neighborhoods of the
+minima and an exterior region. One may localize with smooth cutoffs
+$\chi_j$ whose squares sum to one, each interior cutoff being one near its
+center. Summing the localized energies adds
+$h^2\int\sum|\nabla\chi_j|^2v^2=O(h^2)\|v\|_2^2$. In each well rescale by
+$\sqrt h$. The form divided by $h$ has local potential tending to
+$|A_i y|^2$ and bounded below by $c|y|^2$ on the whole rescaled patch.
+Bounded rescaled energy gives $L^2$ compactness by Rellich and the second
+moment bound. The limiting form satisfies
+\[
+   \int(|\nabla f|^2+|A_i y|^2 f^2)-\kappa_i\|f\|_2^2
+                     =\int|\nabla f+A_i y f|^2 .
+\]
+The normalized minimizers are $\pm G_i$. Lower semicontinuity and smooth
+cutoffs of the Gaussian therefore give the interior lower energies
+$h(\kappa_i+o(1))$. The exterior has strictly positive potential, proving
+\eqref{eq:harmonic}. Equality at leading order forces every local scaled
+limit to be a signed Gaussian multiple, with zero coefficients if
+$\kappa_i>\kappa_*$. This proves the projection statement.
+
+For entropy partition the torus into nearest-center cells in periodic
+coordinates and rescale each cell separately. One can choose these cells
+as convex polytopes by using the nearest periodic copy of each center.
+The rescaled functions have bounded second moment by $V\ge c\dist(x,Z)^2$,
+bounded $H^1$ norm on each cell, and a uniform $L^{2+\sigma}$ bound for
+some $\sigma>0$. The latter also follows by scaling the ordinary Sobolev
+inequality on the torus on a unit-size grid in the rescaled coordinates.
+Indeed on cubes of side between one and two the local inequality has a
+uniform constant, and the sum of the powers $1+\sigma/2$ of the local
+squared $H^1$ norms is bounded by the same power of their sum.
+The positive parts of $f^2\log f^2$ therefore converge in integral by
+$L^2$ convergence and truncation. For the negative parts on tails use
+$-t\log t\le |y|t+\ee^{-1-|y|}$ for $0<t\le1$ and the second moment bound.
+Thus the entropy in each scaled cell tends to that of its Gaussian limit.
+Rescaling back proves \eqref{eq:low}, also for sequences by extraction.
+
+\subsection{Profile proof}
+Apply Theorem~\ref{thm:abstract} with $U_h=\bigcup U_i$ and $f$ the indicator
+of $B(x_i,h)$. We have $\|QR^{1/2}\|^2=O(\sqrt{h+\lambda})$ by the same
+estimate as in Section~\ref{sec:height}. Along any sequence extract uniform
+limits of $z$ and of $-h\log R f$, denoted by $u,r$.
+The cell logarithms $r_{ij}$ tend to $r(x_j)$. To see this, set
+\[
+ K_h(v,w)=\ip{\one_{B(v,h)}}{R\one_{B(w,h)}} .
+\]
+Its scaled log changes by $o(1)$ if either center moves by $o(1)$, by the
+Harnack chain of Section~\ref{sec:height} and symmetry. Each $g_j$ is
+bounded above by a power of $1/h$ on $U_j$ and below by a positive constant
+on $B(x_j,h)$ for small $h$. Cover the $U_j$ by polynomially many $h$-balls
+and use positivity. The resulting two comparisons with $K_h(x_j,x_i)$
+establish the claim. Use $r_{ij}$ on $U_j$ and $r$ elsewhere for $r_h$
+in the restricted version of Theorem~\ref{thm:abstract}.
+
+We must compare the norm on a union $U_S=\bigcup_{j\in S}U_j$ with that
+on the selected probes. If $\lambda/h\to0$, then
+$\|(I-JJ^*)R\|\to0$. Indeed vectors $R w$ for $\|w\|\le1$ have $A$-energy
+at most $\lambda$, so apply \eqref{eq:low} after normalization whenever
+their norms are bounded below. This gives operator norm approximation
+on all unions. Otherwise take a subsequence with $\lambda/h$ bounded
+below. Write $c_S=(h/\lambda)\min_{i\in S}(\kappa_i-\kappa_*)$ for nonempty
+$S$. By \eqref{eq:harmonic},
+\[
+  \ip{v}{R^{-1}v}\ge(1-o(1))\|v\|^2+c_S\|\one_{U_S}v\|^2,
+\]
+hence $\|\one_{U_S}R\one_{U_S}\|\le(1+c_S-o(1))^{-1}$
+by taking $v=R^{1/2}w$. For an index attaining $c_S$, take a smoothly
+cut off unit Gaussian $g_i'$ equal to $g_i$ up to $o(1)$ in $L^2$, with
+energy $h\kappa_i+o(h)$ for $H$. Then
+$\ip{g_i'}{R g_i'}\ge1/\ip{g_i'}{R^{-1} g_i'}=(1+c_S+o(1))^{-1}$.
+This gives the matching norm bound for the matrix. These two alternatives,
+with the reciprocal argument of Section~\ref{sec:height}, prove
+\eqref{eq:fheight}.
+
+Finally, every profile limit is $\min_i(u(x_i)+d_i)$.
+One inequality follows from \eqref{eq:dom}. The candidate envelope $v$
+on the right is Lipschitz in the path distance and agrees with $u$ on $Z$.
+Away from small balls about $Z$, a fine mollification of $(1-\theta)v$,
+$0<\theta<1$, has gradient squared strictly less than $V$. Shift it down by
+any positive boundary excess over $u$. Its difference with $u$ has no
+positive interior maximum by the viscosity supersolution test. Remove the
+mollifier, shrink the balls and send $\theta$ to zero. This proves the
+profile part of the theorem.
+
+
+\subsection{Mass proof}
+Set $\tau=h\lambda/2$. Comparison with the normalized density proportional
+to $\exp(-\dist(x,Z)^2/h)$ gives the estimate
+\[
+ \Ent(v^2)+\tfrac d2\log h\ge -C-C\ip{v}{Av}/h
+\]
+for unit $v$, using $E_0=O(h)$. Compare the minimum in
+\eqref{eq:freeid} with $\phi$ and apply \eqref{eq:low} to $\phi$.
+Since $\tau/h\to0$, this gives $\ip{\psi}{A\psi}=O(\tau)$.
+Write $M=M(\tau)$, so \eqref{eq:schur} now has denominator $\tau$
+and uses the Gaussian probes. Testing it with
+$\psi/\|J^*\psi\|$ and applying \eqref{eq:low} shows that the minimum
+in \eqref{eq:fmass} is at most
+\[
+           \cF(\psi)+\tfrac d2\log h+\tfrac d2(1+\log\pi)+o(1).
+\]
+Here the projection norm tends to one and the rescaled energy is bounded.
+
+Conversely, for a minimizing vector $a$ take the exact lift in
+\eqref{eq:schur}. This $w$ has bounded norm and $A$-energy $O(\tau)$
+by the upper bound and boundedness of the discrete entropy. Since
+$\|w\|\ge\|a\|=1$, \eqref{eq:low} implies $\|w\|\to1$. Apply
+\eqref{eq:low} again to $v=w/\|w\|$. As in Section~\ref{sec:mass},
+$\cF(v)\le\cF(\psi)+o(1)$, whence $v^2$ and $\psi^2$ are $o(1)$ apart in
+$L^1$. Thus the well masses for $\rho_2$ are $a_i^2+o(1)$.
+
+For other powers one needs domination of the true nonlinear state.
+Here are details. In coordinates scaled by $\sqrt h$, set $f=h^{d/4}\psi$.
+The equation is
+\[
+   -\Delta_y f+(V/h)f+\lambda f\log f=C_h f,\qquad
+   C_h=E_0/h+(\lambda/2)\big(\cF(\psi)+\tfrac d2\log h\big)=O(1).
+\]
+The bound $-\Delta_y f\le C(f+1)$ gives a uniform supremum bound by the
+local subsolution inequality, or the mean value inequality for
+$(f+1)\exp(\sqrt C\,t)$ in one extra variable. Use the periodic barrier
+\[
+ P(x)=\sum_{i=1}^m\sum_{k\in\mathbb Z^d}
+                 \exp(-b|x-x_i-k|^2/h)
+\]
+with
+$r=\dist(x,Z)$, $\ee^{-br^2/h}\le P\le C_b\ee^{-br^2/h}$, and the
+weighted average of the squared distances is at most $r^2+C_b h$.
+Indeed factor out the nearest term and bound
+$t\ee^{-bt/h}\le C_b h\ee^{-bt/(2h)}$ for the squared-distance excess $t$.
+Consequently
+\[
+ -h\Delta_x P/P+V/h+\lambda\log P
+      \ge(c-4b^2-\lambda b)r^2/h-C_b .
+\]
+Choose $b>0$ small and $L$ large. This is greater than $C_h$ outside
+$r\le L\sqrt h$. A maximum of $f/P$ with value at least one cannot occur
+there by the equation and the second derivative test. Hence
+$f\le C\exp(-br^2/h)$ everywhere. The normalized ground state at zero
+discount obeys the same bound. Local Gaussian convergence and domination now
+give weights proportional to
+$a_i^q\int G_i^q=C_{q,d}a_i^qD_i^{1-q/2}$. The denominator stays bounded
+below. When using the floor, the original and modified states differ in
+$L^2$ faster than any power. Their polynomial supremum bounds ensure that
+all fixed positive power integrals differ faster than any power as well.
+This proves \eqref{eq:fq}. \hfill$\square$

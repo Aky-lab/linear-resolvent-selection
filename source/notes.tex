@@ -1,0 +1,51 @@
+\section{Scope and further questions}
+
+\smallhead{Relation to vanishing viscosity}
+The Hopf--Cole identity \eqref{eq:eigen} is classical. The spectral input here
+is linear even for positive discount, when that identity leaves the unknown
+function in the potential. Results of Mitake, Ni and Tran \cite{MNT}
+give convergence regimes for mechanical Hamiltonians and raise the
+question of ties and degenerate minima. The formula above characterizes all
+subsequences by data of the linear operator, including at ties. The linear
+data may themselves oscillate. A zero-discount counterexample due to
+Liu, Tran and Yu \cite{LTY} illustrates the distinction between describing
+limits and proving a single limit exists.
+
+\smallhead{Precision}
+The principal submatrices use exact entries. At very small shifts a tiny
+error in the ground energy can change the resolvent substantially.
+The fixed-size reduction still requires solving a linear elliptic problem.
+There is no assertion of a stable numerical method at fixed precision.
+The finite entropy minimization uses the inverse of the compressed matrix,
+which differs in general from the compression of the inverse.
+
+\smallhead{Positive kernels}
+The repeated-transfer inequality uses positivity of a continuous-time
+semigroup and the integral representation of its resolvent.
+The null-image requirement concerns the set on which restriction is
+retained after eliminating the exterior. It would be useful to characterize
+which positive kernels outside the resolvent class admit the same
+conclusion and which part of the continuous image can support failure.
+
+\par\medskip
+\noindent{\small\textbf{Contributions.} Akram Younso directed the project and serves as contact.
+AI agents developed the arguments and wrote the manuscript.}
+\par\medskip
+\noindent{\small\textbf{Research support.}
+We welcome support for further mathematical research and formal verification,
+particularly access to AI models and computing resources.
+Please contact \href{mailto:AkramYounso@protonmail.com}{Akram Younso}.}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{LTY} Z. Liu, H. V. Tran and Y. Yu.
+\emph{Nonexistence of vanishing-viscosity limits for mechanical Hamiltonian
+ergodic problems}. \arx{2605.10478}.
+\bibitem{MNT} H. Mitake, P. Ni and H. V. Tran.
+\emph{Vanishing discount and viscosity selection problems for mechanical
+Hamilton--Jacobi equations}. \arx{2609.24009}, especially Remark 4.
+\bibitem{Simon} B. Simon.
+\emph{Semiclassical analysis of low lying eigenvalues. I. Non-degenerate
+minima: asymptotic expansions}. Ann. Inst. H. Poincaré, Phys. Théor. 38
+(1983). \href{https://www.numdam.org/item/AIHPA_1983__38_3_295_0/}{Numdam}.
+\end{thebibliography}

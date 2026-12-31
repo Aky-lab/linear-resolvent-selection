@@ -1,0 +1,188 @@
+\section{A spectral formula on a compact space}\label{sec:cut}
+
+We first isolate a real-variable fact. The inequality compares two nearby
+levels whose associated minima are much closer than the levels themselves.
+
+\begin{lem}[Choosing the level]\label{lem:record}
+Let $u,r$ be nonnegative continuous functions on a nonempty compact space
+$K$ with $|u(K)|=0$ in Lebesgue measure. Write
+\[
+ a=\min_K(r+u),\qquad q_*=\min_{\{r+u=a\}}u,\qquad t_*=a-q_*,
+ \qquad m(t)=\min_{\{r\le t\}}u
+\]
+using $+\infty$ for an empty set.
+For any $\delta>0$ there is $T\in(t_*,t_*+\delta)$ such that $q=m(T)$ satisfies
+\begin{align}
+  T+q&\le a+\delta,\qquad
+  r(y)+u(y)\ge T+q+\kappa(r(y)-T)\quad(r(y)\ge T),\label{eq:future}\\
+  m(T-\gamma)&=q+o(\gamma)
+       \quad\text{along some }\gamma\downarrow0.\label{eq:past}
+\end{align}
+Here $\kappa\in(0,1/2)$ may depend on $\delta$.
+\end{lem}
+\begin{proof}
+Put $F(t)=t+m(t)$ for $t\ge t_*$. Then $F(t_*)=a$, $F(t)>a$ for
+$t>t_*$, and $F(t+s)\le F(t)+s$ for $s\ge0$. The first two claims follow
+from the definition of $q_*$. Compactness makes $m$ lower semicontinuous,
+so $\inf_{t\ge t_*+\delta}F(t)>a$. Choose $\kappa\in(0,1/2)$ so small
+that $G(t)=F(t)-\kappa(t-t_*)$ still has infimum strictly greater than
+$a$ on that half-line. This is possible since $m$ is nonnegative.
+For each level $c$ in a nonempty interval just above $a$, below both that
+infimum and $a+\delta/2$, take the last $T\ge t_*$ with $G(T)\le c$.
+Then $G(T)=c$ by the one-sided increment bound, and $G(t)>c$ for $t>T$.
+This proves \eqref{eq:future}. On the set of these $T$, the map
+$T\mapsto G(T)$ is increasing and $1$-Lipschitz. Its image contains an
+interval, so this set has positive outer length.
+
+On the exceptional set where \eqref{eq:past} fails, group the points by
+integers $m_0,n\ge1$ for which
+$m(T-\gamma)-m(T)\ge\gamma/m_0$ whenever $0<\gamma<1/n$.
+Subdivide each group into countably many sets of diameter less than $1/n$.
+On each such set $m$ has a Lipschitz inverse. Its domain lies in
+$u(K)$, so these sets have zero length. Their union has zero length.
+This proves the lemma.
+\end{proof}
+
+\subsection{The abstract statement}
+Work on a compact metric space with a full-support probability measure.
+Continue with the operators of Section~\ref{sec:powers} along a sequence
+$h\downarrow0$. Suppose $P$ restricts to sets $U_h$ approaching a nonempty
+compact $K$ in the following sense,
+\begin{equation}\label{eq:U}
+ \sup_{y\in U_h}\dist(y,K)\to0,\qquad
+ h\log |U_h\cap O|\to0\quad\text{for every open }O\text{ meeting }K .
+\end{equation}
+Here $|\cdot|$ denotes the probability measure. Let $\psi>0$ be a unit vector
+with $\psi=RW\psi$, and let $f=f_h\ge0$ have norm at most one. Suppose
+\begin{align}
+ -h\log\psi&\to u,\qquad -h\log(R f)\to r,\qquad W\to1+u
+      &&\text{uniformly},\label{eq:uniform}\\
+ \|W^{1/2} R W^{1/2}\|_{\op}&\le1,\qquad
+       -h\log\ip{f}{\psi}\to a .\label{eq:bound}
+\end{align}
+The limits $u,r$ are continuous. They are nonnegative by the norm bounds
+and full support. Essential uniform convergence suffices. For a measurable
+set $D$, let $P_D$ denote restriction by its indicator and put
+\[
+             b_R(D)=\|P_D R P_D\|_{\op}^{-1}-1
+\]
+with value $+\infty$ if the norm is zero.
+
+\begin{thm}[Spectral recovery from level sets]\label{thm:abstract}
+If $u(K)$ has Lebesgue measure zero, then for any measurable $r_h$ converging uniformly
+to $r$,
+\begin{equation}\label{eq:abstract}
+   a=\min_K(r+u)=
+   \lim_{h\downarrow0}\inf_{t\ge0}
+       \big\{t+b_R(\{r_h\le t\})\big\}.
+\end{equation}
+The same formula holds with $\{r_h\le t\}\cap U_h$ inside $b_R$.
+\end{thm}
+
+\begin{proof}
+\emph{The two lower bounds.}
+The identity $\ip{f}{\psi}=\ip{R f}{W\psi}$ and full support give
+$a=\min(r+u)$ over the entire space. The last part of
+Lemma~\ref{lem:power} and \eqref{eq:U} give
+\[
+ a\ge\min\{\min_K(r+u)-C_M\eta\log(1/\eta),M\}.
+\]
+Take $M>a+1$ and then $\eta\downarrow0$ to get the first equality
+in \eqref{eq:abstract}. On $\{r_h\le t\}$ one has
+$W\ge 1+a-t-o(1)$ uniformly in $t$. From \eqref{eq:bound}, testing with
+$W^{-1/2}$ times a function supported on this set gives
+$b_R(\{r_h\le t\})\ge a-t-o(1)$ whenever $a-t>0$.
+Nonnegativity of $b_R$ handles the other thresholds.
+
+\emph{If the upper bound fails.}
+Suppose, after extraction, that the infimum is at least $a+4\delta$
+for some $\delta>0$. Use Lemma~\ref{lem:record} on $K$ and fix $T,q,\kappa$
+from there. Put $D=\{r_h\le T\}$. In either version
+$b_R(D\cap U_h)\ge q+3\delta$. In the restricted version this
+follows by testing the threshold $T$. In the unrestricted version
+the same test gives $b_R(D)\ge q+3\delta$, and further compression
+cannot increase the norm. Split $U_h$ into the following three sets,
+\[
+ C=U_h\cap D\cap\{u\le q+\delta\},\qquad
+ E=U_h\setminus D,\qquad
+ H=(U_h\cap D)\setminus C .
+\]
+Only the compression to $D\cap U_h$ is used in the next estimate,
+so the argument applies also to the restricted version of the formula.
+The return operator \eqref{eq:return} satisfies
+\begin{equation}\label{eq:strict}
+  \|P_C L P_C\|_{\op}\le
+       \frac{1+q+\delta+o(1)}{1+q+3\delta}+o(1)\le\theta<1
+\end{equation}
+for fixed $\theta$ and small $h$. Uniform convergence and compactness imply
+\[
+ \|P_C\psi\|_2\le\ee^{(-q+o(1))/h},\qquad
+ \|P_H\psi\|_2\le\ee^{(-q-\delta+o(1))/h},\qquad
+ \ip{R f}{P_E\psi}\le\ee^{(-T-q+o(1))/h}.
+\]
+Indeed limit points from $C$ belong to $K\cap\{r\le T\}$, and those from
+$E$ to $K\cap\{r\ge T\}$. Use \eqref{eq:future} for the latter.
+
+\emph{Forcing a contribution inside the cut.}
+Choose a small $\gamma$ from \eqref{eq:past} and write
+$m(T-\gamma)=q+\xi_\gamma$ with $\xi_\gamma=o(\gamma)$.
+Take a point in $K$ with $r\le T-\gamma$ and $u=q+\xi_\gamma$.
+There is an open neighborhood $O$ of this point where $r<T-3\gamma/4$
+and $u<q+\xi_\gamma+\gamma^2$. For small $h$ we have
+$J_h=O\cap U_h\subset C$ and
+\begin{equation}\label{eq:seed}
+ \ip{\one_{J_h}}{\psi}\ge\ee^{(-q-\xi_\gamma-\gamma^2-o(1))/h},
+ \qquad \one_{J_h}\le\ee^{(T-\gamma/2)/h} R f .
+\end{equation}
+The first inequality uses \eqref{eq:U}. Keep $\gamma$ fixed while sending
+$h$ to zero.
+
+\emph{Separating exits by amplitude.}
+Partition $E$ by the nonnegative integer $j$ such that
+$j\gamma\le(q-u)_+<(j+1)\gamma$, writing $E_j$ for each part. There
+are finitely many parts for fixed $\gamma$. On limit points of $E_j$
+in $K$, \eqref{eq:future} gives
+\[
+  r+u\ge T+q+\kappa j\gamma .
+\]
+Indeed $r\ge T$, and if $j\ge1$ then $r-T\ge q-u\ge j\gamma$.
+Consequently
+\begin{align}
+  \|P_{E_j}\psi\|_2 &\le\exp((-q+(j+1)\gamma+o(1))/h),\label{eq:tailnorm0}\\
+  \ip{\one_{J_h}}{R P_{E_j}\psi}
+      &\le\exp((-q-\gamma/2-\kappa j\gamma+o(1))/h).\label{eq:onejump}
+\end{align}
+For \eqref{eq:onejump}, use the second
+bound in \eqref{eq:seed} and self-adjointness, then apply
+\eqref{eq:power} with $l=2$ to
+$\ip{f}{R^2 P_{E_j}\psi}$. The cutoff $D$ can be taken larger than
+$4(T+2q+2)$ since $j\gamma\le q$ on nonempty parts.
+
+\emph{Exhausting the possible contributions.}
+Take $\eta=\sigma\gamma$ with fixed sufficiently small $\sigma>0$
+and $N=\lceil\eta/h\rceil$. Iterating $P\psi=L P\psi$ on $C$ gives, with
+$L_C=P_C L P_C$,
+\[
+ P_C\psi=L_C^N P_C\psi+
+       \sum_{l=0}^{N-1} L_C^l P_C L(P_E+P_H)\psi .
+\]
+Pair with $\one_{J_h}$. The first term contributes at most
+$\exp((-q-\eta|\log\theta|+o(1))/h)$ by \eqref{eq:strict}. The terms
+visiting $H$ contribute at most $O(1)\exp((-q-\delta+o(1))/h)$
+by the geometric series. By positivity the terms visiting $E_j$ are
+bounded by the left side of \eqref{eq:variable} with tests $\one_{J_h}$
+and $P_{E_j}\psi$. Take $M=(j+3)\gamma$. The last term there is at most
+$\exp((-q-2\gamma+o(1))/h)$ by \eqref{eq:tailnorm0}.
+In the first term, choose $\sigma$, independently of $\gamma$, so that
+\[
+ C_0\sigma\big(1+\log((j+3)/\sigma)\big)
+              \le 1/4+\kappa j/2\qquad(j\ge0).
+\]
+This is possible since $\log(j+3)$ grows sublinearly. Now
+\eqref{eq:onejump} bounds the first term by
+$\exp((-q-\gamma/4+o(1))/h)$. Finally choose $\gamma$ so small that
+$\xi_\gamma+\gamma^2<\min(\sigma\gamma|\log\theta|,\delta,\gamma/4)$.
+Every contribution contradicts the required total in \eqref{eq:seed}
+after summing finitely many bounds and sending $h$ to zero. This proves
+\eqref{eq:abstract}.
+\end{proof}

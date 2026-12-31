@@ -1,0 +1,98 @@
+\section{An inequality for repeated positive transfers}\label{sec:powers}
+
+The next estimate requires neither a differential operator nor a finite
+set of minima. It compares all short strings of positive transfers to
+one transfer. Keeping the factorial in the proof is important.
+
+Let $A\ge0$ be self-adjoint on a real $L^2$ space with positivity preserving
+semigroup. Put $R=s(A+s)^{-1}$ for any $s>0$. Both $A,s$ may depend on $h$.
+Write $P$ for multiplication by the indicator of a measurable set, $Q=I-P$.
+Suppose
+\begin{equation}\label{eq:outer}
+             \|RQ\|_{\op}=o(1),\qquad 0\le W\le C
+\end{equation}
+where $W$ acts by multiplication. Define the operator on $P L^2$
+\begin{equation}\label{eq:return}
+ L=PRWP+PRWQ(I-QRWQ)^{-1}QRWP.
+\end{equation}
+All terms preserve positivity. The inverse is the convergent geometric
+series for small $h$. In particular $\|L-PRWP\|_{\op}=o(1)$.
+If $\psi=RW\psi$, then $P\psi=L P\psi$.
+
+\begin{lem}[Power comparison]\label{lem:power}
+For nonnegative $f,g$ of norm at most one, $D>0$, any integer $l\ge1$
+and any $s>0$,
+\begin{equation}\label{eq:power}
+ \ip{f}{R^l g}\le
+  \frac{(D/h)^{l-1}}{(l-1)!}\ip{f}{R g}+2^l\ee^{-D/(2h)} .
+\end{equation}
+Consequently for any $M>0$ there is $C_M$ such that, for every fixed
+sufficiently small $\eta>0$, $N=\lceil\eta/h\rceil$ and all sufficiently
+small $h$,
+\begin{equation}\label{eq:strings}
+ \sum_{k=1}^N \ip{R f}{L^k P g}\le
+   \exp\left(\frac{C_M\eta\log(1/\eta)}h\right)
+          \ip{f}{R P g}+\ee^{-M/h}.
+\end{equation}
+The same bound holds with $f$ in place of $R f$ on the left.
+If $\psi\ge0$, $\norm{\psi}_2=1$ and $\psi=RW\psi$, it also holds with
+$\ip{f}{\psi}$ on the left and $\psi$ in place of $g$ on the right.
+\end{lem}
+\begin{proof}
+The spectral theorem and the gamma integral give
+\[
+ R^l=\frac{1}{(l-1)!}\int_0^\infty t^{l-1}\ee^{-t}\ee^{-tA/s}\dd t.
+\]
+Use positivity below $D/h$, and contraction plus
+$\ee^{-t}\le\ee^{-D/(2h)}\ee^{-t/2}$ above it. This proves
+\eqref{eq:power}.
+
+Expand the geometric series. A string of $l$ factors $R$ contributing
+to $L^k$ has $k$ arrivals in $P$ and $l-k$ in $Q$.
+Equivalently it is a product $P R W P_1 R W P_2\cdots R W P_l$
+with $P_i\in\{P,Q\}$, $P_l=P$, and exactly $k$ of the $P_i$ equal to $P$.
+There are at most $2^l$ strings even after summing over $k$.
+Each has norm at most $C^l\|RQ\|^{l-k}$, with $C$ increased to at least one.
+For $l>2N$ the tails are smaller than $\exp(-M'/h)$ for any fixed $M'$
+when $h$ is sufficiently small, since $l-k\ge l/2$.
+
+For $l\le2N$, positivity bounds the pairing by
+$C^l\ip{f}{R^{l+1}P g}$, or by the version with $l$ instead of $l+1$.
+Apply \eqref{eq:power} with $D=4(M+1)$. The terms from the tail of the
+gamma integral are summable within $\ee^{-M/h}/2$ for small $\eta$.
+The sum of the remaining coefficients is at most
+$\exp(C_M\eta\log(1/\eta)/h)$, by $j!\ge(j/\ee)^j$ for $j\ge1$.
+This proves both versions of \eqref{eq:strings}.
+
+Finally, expanding $\psi=RWP\psi+RWQ\psi$ until the first visit to
+$P$ produces the series $\sum_{l\ge1}(RWQ)^{l-1}RWP\psi$.
+The identical estimates with a single arrival give the last assertion.
+\end{proof}
+
+There is a useful converse use of this inequality. If a region has restricted
+operator norm at most $\theta<1$, then staying there for $N$ visits costs
+a factor $\theta^N$. To support a positive fixed point the missing contribution
+must come from outside. Inequality~\eqref{eq:strings} can rule this out with
+a single exponential bound, even if an individual step between nearby points
+has no positive limiting cost. This is the role of the next section.
+
+
+\begin{cor}[Dependence on the required accuracy]\label{cor:variable}
+There is a constant $C_0$ depending only on the bound for $W$ such that
+for fixed $M>0$ and $0<\eta<c_0 M$ with an absolute restriction on
+$c_0$ depending only on the same bound, and for all sufficiently small $h$,
+\begin{equation}\label{eq:variable}
+ \sum_{j=1}^{\lceil\eta/h\rceil}\ip{f}{L^j P g}
+ \le\exp\left(\frac{C_0\eta(1+\log(M/\eta))}{h}\right)
+              \ip{f}{R P g}+\ee^{-M/h}\norm{f}_2\norm{P g}_2 .
+\end{equation}
+This holds for arbitrary nonnegative $L^2$ tests.
+\end{cor}
+\begin{proof}
+Normalize the two tests and repeat the proof with $D=4M$. For
+$l\le 2\lceil\eta/h\rceil$ the coefficient sum is bounded by the exponential
+in \eqref{eq:variable} using $j!\ge(j/\ee)^j$ and increasing $C_0$.
+The remaining coefficient of $\ee^{-2M/h}$ is $\exp(O_C(\eta)/h)$.
+Choose $c_0$ small enough to absorb this factor and the geometric tail.
+The threshold for $h$ can depend on both fixed parameters.
+\end{proof}

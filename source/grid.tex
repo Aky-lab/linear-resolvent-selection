@@ -1,0 +1,79 @@
+\section{A single matrix for the two observables}\label{sec:matrix}
+
+Let $V\ge0$ be smooth on the flat torus $\T^d$, with $\min V=0$.
+The volume is one. Put
+\[
+  Z=V^{-1}(0),\qquad H=-h^2\Delta+V,\qquad
+  E_0=\min\operatorname{spec}(H),\qquad A=H-E_0.
+\]
+Thus $E_0$ is the ground energy. For $\lambda>0$ the profile $z$
+is the periodic solution of
+\begin{equation}\label{eq:hj}
+  \lambda z-h\Delta z+|\nabla z|^2=V-E_0 .
+\end{equation}
+For $\lambda=0$ use the same equation with $\min z=0$. Define
+\begin{equation}\label{eq:observables}
+ \psi=\ee^{-z/h}/\|\ee^{-z/h}\|_2,\qquad
+ \rho_q=\psi^q\dd x\big/\int\psi^q\dd x\qquad(q>0).
+\end{equation}
+We let $h\downarrow0$, with an arbitrary choice $\lambda=\lambda(h)\ge0$
+tending to zero. No continuity of this choice is assumed.
+
+\smallhead{The linear input}
+Set $s=\max(\lambda,\exp(-1/h^2))$ and
+\begin{equation}\label{eq:R}
+             R=R_s=s(A+s)^{-1}.
+\end{equation}
+The small floor only serves to include zero discount in the same prescription.
+Divide the torus into equal cubes $Q_i$ of side $\ell=1/\lceil h^{-2}\rceil$
+and volume $v=\ell^d$. Use the isometry $J$ from Euclidean coordinates to
+piecewise constant functions taking $e_i$ to $v^{-1/2}\one_{Q_i}$. Form
+\begin{equation}\label{eq:M}
+                    M=J^*RJ.
+\end{equation}
+This symmetric positive definite contraction has strictly positive entries.
+All matrix expressions below use the exact linear input. They can be ill
+conditioned when the discount is extremely small.
+
+\smallhead{Profile prescription}
+For a point $x$ take the set $I(x)$ of cells meeting $B(x,h)$.
+Define for each cell $j$
+\[
+ r_j(x)=-h\log\sum_{i\in I(x)} M_{ji},\qquad
+ S_x(t)=\{j:r_j(x)\le t\}.
+\]
+For a set of indices $S$ write $M_S$ for the principal submatrix. Put
+\begin{equation}\label{eq:prescription}
+ b(S)=\frac{1}{\|M_S\|_{\op}}-1,\quad b(\varnothing)=+\infty,\qquad
+ B_h(x)=\inf_{t\ge0}\big\{t+b(S_x(t))\big\}.
+\end{equation}
+The infimum uses only the threshold zero and the nonnegative values in
+the sorted list of the $r_j(x)$. Each norm is the largest eigenvalue.
+
+\smallhead{Mass prescription}
+Choose any global minimizer $a_h$ over nonnegative unit vectors of
+\begin{equation}\label{eq:massobjective}
+ \cJ_h(a)=\frac{2}{h}\ip{a}{(M^{-1}-I)a}
+       +\sum_j a_j^2\log(a_j^2/v),\qquad 0\log0=0 .
+\end{equation}
+The predicted density is $(Ja_h)^2$.
+
+\begin{thm}[One linear resolvent]\label{thm:both}
+For every smooth $V$ as above, including arbitrary zero sets,
+\begin{equation}\label{eq:conclusion}
+   \|B_h-z\|_\infty\longrightarrow0,\qquad
+   \int_{\T^d}\big|(Ja_h)^2-\psi^2\big|\dd x\longrightarrow0 .
+\end{equation}
+The second assertion holds for every $o(1)$-minimizer in
+\eqref{eq:massobjective}. Both conclusions hold for $C^2$ potentials
+if $Z$ is finite, without nondegeneracy. More generally the mass assertion
+requires only $C^2$, and the profile assertion uses the sparsity condition
+in Lemma~\ref{lem:sparse} below.
+\end{thm}
+
+The theorem is an asymptotic characterization. In particular it applies when
+there are several subsequential limits. It does not assert that the matrix
+has fixed size, that minimizing \eqref{eq:massobjective} is convex, or that a
+fixed working precision suffices. Section~\ref{sec:finite} gives a fixed-size
+version for finitely many nondegenerate wells. There it is convenient to
+evaluate the same resolvent family at two different shifts.

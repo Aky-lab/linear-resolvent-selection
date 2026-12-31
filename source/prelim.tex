@@ -1,0 +1,95 @@
+\section{Compactness and the size of the critical image}\label{sec:prelim}
+
+Here $V\in C^2$. The positive periodic ground state of $H$ is denoted by
+$\phi$, with $\|\phi\|_2=1$. We use the form domain $H^1(\T^d)$ and real
+functions. The following facts also fix the normalization at very small
+discount.
+
+\begin{lem}\label{lem:pre}
+The profiles are uniformly bounded and equi-Lipschitz. Every uniform limit
+$u$ has $\min u=0$ and satisfies
+\begin{equation}\label{eq:dom}
+  |u(\gamma(1))-u(\gamma(0))|\le
+  \int_0^1\sqrt{V(\gamma(t))}\,|\dot\gamma(t)|\dd t
+\end{equation}
+on absolutely continuous paths. One has $-h\log\psi=z+o(1)$ uniformly.
+Replacing $\lambda$ by $s$ in the two observables changes $z$ by $o(1)$
+in the uniform norm and $\psi$ by $o(1)$ in $L^2$.
+\end{lem}
+\begin{proof}
+For $h,\lambda>0$, set $v=\exp(-(z+E_0/\lambda)/h)$. It solves
+$H v+h\lambda v\log v=0$ with ordered positive barriers
+$\exp(-\max V/(h\lambda))$ and $1$. Adding a sufficiently large constant
+multiple of $v$ on both sides makes the iteration monotone on this interval.
+The maximum principle and elliptic compactness yield a solution, unique
+by applying the maximum principle to the difference in \eqref{eq:hj}.
+For $\lambda=0$ use the log of $\phi$. We use the usual elliptic regularity
+of positive solutions at fixed parameters. The transform gives
+\begin{equation}\label{eq:eigen}
+              A\psi=\lambda z\psi,\qquad A\ge\lambda z
+\end{equation}
+in the sense of quadratic forms, by positivity of the eigenfunction.
+
+A test supported on scale $\sqrt h$ about any zero gives $E_0=O(h)$.
+At extrema, $-E_0\le\lambda z\le\max V-E_0$. At a maximum of
+$P=|\nabla z|^2$, differentiation and the trace inequality give
+\[
+  0\ge h|D^2 z|^2+\lambda P-\nabla z\cdot\nabla V,\qquad
+  (P+\lambda z-V+E_0)^2\le d h\sqrt P\,\|\nabla V\|_\infty .
+\]
+This bounds the Lipschitz norm. For positive discount
+$\int z\phi^2\le0\le\int z\psi^2$ by \eqref{eq:eigen}, giving boundedness.
+Along a convergent subsequence the probability $\psi^2\dd x$ concentrates
+on the minimum set of the limit by elementary comparison of exponentials.
+The two inequalities therefore imply $\min u=0$. Integrating on a ball
+of radius $h$ around a minimum now gives the asserted logarithmic estimate.
+For zero discount the same statements use the chosen normalization.
+
+Passing to smooth touching tests shows that $u$ solves $|\nabla u|^2=V$
+in the viscosity sense. A Lipschitz subsolution satisfies the gradient
+bound at differentiability points, by the first-order test argument.
+Mollification and integration along paths give \eqref{eq:dom}.
+
+It remains to justify the floor. The spectral gap of $H$ is at least
+$\exp(-C/h)$ for small $h$. Indeed
+$\ip{v}{Av}=h^2\int\phi^2|\nabla(v/\phi)|^2$, and the weighted
+Poincaré inequality follows from the unweighted one at a loss at most
+$\max\phi^2/\min\phi^2\le\exp(C'/h)$ by the Lipschitz bound at zero
+discount. For $\lambda\le\exp(-1/h^2)$, \eqref{eq:eigen} and positivity
+therefore give $\|\psi-\phi\|_2\le\exp(-1/(3h^2))$ for small $h$.
+The corresponding log profiles differ by $o(1)$ uniformly. Otherwise,
+on a fixed ball along a subsequence one density amplitude would exceed the
+other by a factor at least $\exp(c/h)$, with the larger at least
+$\exp(-C/h)$, contradicting the $L^2$ estimate. This proves the assertion
+also at the upper endpoint of the replacement interval.
+\end{proof}
+
+Henceforth we write $\lambda$ for the positive effective discount $s$.
+
+\begin{lem}[Sparsity of the limiting heights]\label{lem:sparse}
+If $V$ is smooth, every function satisfying \eqref{eq:dom} obeys
+\begin{equation}\label{eq:sparse}
+                 \dim_{\rm H}u(Z)=0 .
+\end{equation}
+The same conclusion is immediate if $Z$ is countable. For the proof of
+the profile formula it suffices that $u(Z)$ have Lebesgue measure zero for every
+subsequential profile limit.
+\end{lem}
+\begin{proof}
+Work locally and induct on the dimension of a smooth coordinate patch.
+Pullback along a smooth parametrization only introduces a bounded factor
+in \eqref{eq:dom} on smaller patches. At zeros where every derivative of
+the pulled-back $V$ vanishes, Taylor's theorem on line segments gives
+$|u(x)-u(y)|\le C_N|x-y|^N$ for every $N$ on compact subpatches of
+this flat set. Covering by small cubes gives image dimension zero.
+
+Group the other zeros by the first nonzero derivative order $k$ and by
+a multi-index realizing it. A derivative of order $k-1$ vanishes throughout
+each group and has nonzero gradient at its points. By the implicit
+function theorem the group is covered by countably many smooth hypersurface
+patches. Restrict the original nonnegative function and the path bound
+to these patches and apply induction. Dimension zero starts the induction.
+\end{proof}
+
+We give the proof under this weaker null-image hypothesis. No assumption
+about the number of connected components of $Z$ is needed.

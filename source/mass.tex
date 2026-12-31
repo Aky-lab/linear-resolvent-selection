@@ -1,0 +1,81 @@
+\section{Recovering the concentration law}\label{sec:mass}
+
+This part is variational and does not use sparsity of the critical image.
+Let $\tau=h\lambda/2$, and write $\Ent(v^2)=\int v^2\log v^2$. For a real
+unit vector in the form domain put
+\[
+           \cF(v)=\ip{v}{Av}/\tau+\Ent(v^2).
+\]
+The following two identities give the link to \eqref{eq:massobjective}.
+\begin{align}
+ \cF(v)-\cF(\psi)
+     &=\frac{h^2}{\tau}\int\psi^2|\nabla(v/\psi)|^2
+              +\KL(v^2\dd x\Vert\psi^2\dd x),\label{eq:freeid}\\
+ \ip{a}{M^{-1}a}
+     &=\min_{J^*w=a}\{\|w\|_2^2+\ip{w}{Aw}/\lambda\}.\label{eq:schur}
+\end{align}
+Here $\KL$ denotes relative entropy. For the first identity,
+$A\psi+\tau\log(\psi^2)\psi$ is a constant multiple of $\psi$ by
+\eqref{eq:eigen}. Integrate by parts after writing $v=\psi(v/\psi)$.
+The identity extends by $H^1$ approximation at fixed parameters using
+a Sobolev exponent greater than two. For the second, the minimum is attained
+by $w=RJ M^{-1}a$. Its inner product in the form of $R^{-1}$ with every
+variation in the kernel of $J^*$ vanishes.
+
+\smallhead{An entropy estimate}
+If two probability densities have $L^{1+\sigma}$ norms bounded by a fixed
+power of $1/h$ for some $\sigma>0$, and their $L^1$ distance is $O(h^c)$,
+$c>0$, their entropies differ by $O(h^c|\log h|)$.
+Indeed truncate $t\log t$ to be constant below $h^B$ and above $h^{-B}$,
+with $B$ a sufficiently large fixed number. The truncated Lipschitz constant
+is $O_B(|\log h|)$, and the discarded integrals are $O(h^{c+1})$ by the
+moment bound, using $\log t\le C_\sigma t^{\sigma/2}$ at infinity.
+
+\smallhead{Upper comparison}
+By the Lipschitz estimate at zero discount, $\|\phi\|_\infty\le C h^{-d/2}$.
+Testing with $\phi$ gives $0\le\cF(\psi)\le C(1+|\log h|)$, since the entropy
+on unit volume is nonnegative. In particular
+\[
+ \|\nabla\psi\|_2^2\le C h^{-1}(1+|\log h|),\qquad
+ e=1-\|J^*\psi\|^2=\|(I-\Pi)\psi\|_2^2\le C h^3(1+|\log h|).
+\]
+Take $a=J^*\psi/\sqrt{1-e}$ in the discrete problem. Using
+$w=\psi/\sqrt{1-e}$ in \eqref{eq:schur} yields
+\[
+ \frac2h\ip{a}{(M^{-1}-I)a}
+       \le \frac{1}{1-e}\left(\frac{\ip{\psi}{A\psi}}\tau+\frac{2e}h\right)
+       =\frac{\ip{\psi}{A\psi}}\tau+o(1).
+\]
+The squared densities $(Ja)^2,\psi^2$ are within $O(\sqrt e)$ in $L^1$.
+They have polynomial higher moment bounds, by the cell volume bound for
+the first and the gradient estimate and Sobolev embedding for the second.
+Thus $\min\cJ_h\le\cF(\psi)+o(1)$.
+
+\smallhead{Lower comparison and rigidity}
+Let $a$ be any $o(1)$-minimizer and take the exact lift $w$ in
+\eqref{eq:schur}. As both discrete terms are nonnegative,
+\[
+  1\le\|w\|_2^2\le1+O(h|\log h|),\qquad
+   \ip{w}{Aw}\le C h\lambda|\log h| .
+\]
+Thus $\|\nabla w\|_2^2\le C h^{-1}(1+|\log h|)$, and
+$w-\Pi w=w-Ja$ has $L^2$ norm $O(h^{3/2}\sqrt{1+|\log h|})$.
+The same is true with $w$ replaced on the left of $w-Ja$ by its
+normalization $v=w/\|w\|_2$. The entropy estimate again applies.
+Using $\|w\|_2\ge1$ in the nonnegative form of $A$ gives
+\[
+  \cF(\psi)\le\cF(v)\le\cJ_h(a)+o(1)\le\cF(\psi)+o(1).
+\]
+By \eqref{eq:freeid} and Pinsker's inequality,
+$\int|v^2-\psi^2|\to0$. This gives the second conclusion of
+Theorem~\ref{thm:both}, since $\|(Ja)^2-v^2\|_1\to0$. \hfill$\square$
+
+\smallhead{A quantitative consequence}
+For exact minimizers the comparison errors above are
+$O(h^{3/2}(1+|\log h|)^{3/2}+h^2(1+|\log h|))$.
+For the first term use the entropy estimate directly with
+$O(h^{3/2}\sqrt{1+|\log h|})$ in its truncation proof. Consequently the
+$L^1$ error for the squared densities is $O(h^{3/4}(1+|\log h|)^{3/4})$.
+The floor in Lemma~\ref{lem:pre} introduces a smaller error. In particular,
+small objective error controls the density even if the discrete functional
+has several minimizers.
