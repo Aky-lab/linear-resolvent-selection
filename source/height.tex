@@ -9,19 +9,19 @@ The semigroup of $A$ preserves positivity by the heat equation comparison
 principle. Set $W=1+z$, positive for small $h$ by Lemma~\ref{lem:pre}.
 Equation~\eqref{eq:eigen} gives
 \[
-  \psi=RW\psi,\qquad R^{-1}=I+A/\lambda\ge W.
+  \psi=RW\psi,\qquad R^{-1}=I+A/s\ge W.
 \]
 Thus $\|W^{1/2}R^{1/2}\|\le1$ and the norm inequality in
 \eqref{eq:bound} follows. Use
 \[
-       U_h=\{V\le\sqrt{h+\lambda}\},\qquad K=Z .
+       U_h=\{V\le\sqrt{h+s}\},\qquad K=Z .
 \]
 These sets shrink to $Z$ and contain a ball of radius $h$ about each zero,
 by the quadratic upper bound there. This gives \eqref{eq:U}.
 For $v=R^{1/2}g$, $\|g\|_2\le1$, we have
-$\ip{v}{Hv}\le E_0+\lambda$, hence
+$\ip{v}{Hv}\le E_0+s$, hence
 \[
-  \|Q R^{1/2}\|^2\le (E_0+\lambda)/\sqrt{h+\lambda}=o(1).
+  \|Q R^{1/2}\|^2\le (E_0+s)/\sqrt{h+s}=o(1).
 \]
 In particular \eqref{eq:outer} holds by self-adjointness.
 
@@ -35,24 +35,36 @@ and it equals one on $B(x_h,h)$. Thus along a subsequence with $z\to u$,
 We show that $-h\log w$ for $w=R f$ has a uniformly convergent subsequence.
 The positive function $w$ solves
 \[
-      -h^2\Delta w+(V-E_0+\lambda)w=\lambda f .
+      -h^2\Delta w+(V-E_0+s)w=s f .
 \]
 On each ball of radius $h$ one has $\sup w\le C\inf w$, with $C$
-independent of $\lambda,h$ and the center. Indeed on a concentric double
+independent of $s,h$ and the center. Indeed on a concentric double
 ball avoiding the source use the homogeneous elliptic Harnack inequality
 after rescaling by $h$. Otherwise the inhomogeneous version bounds the
-supremum by $C(\inf w+\lambda)$. Throughout the nearby region
-$B(x_h,6h)$ we have $w\ge c\lambda$. To see this use
+supremum by $C(\inf w+s)$. Throughout the nearby region
+$B(x_h,6h)$ we have $w\ge cs$. To see this use
 \[
- w=\lambda\int_0^\infty \ee^{-t\lambda}\ee^{-tA} f\dd t
+ w=s\int_0^\infty \ee^{-ts}\ee^{-tA} f\dd t
 \]
 on $1\le t\le2$. Semigroup comparison with the free heat equation times
 $\exp(-t\max V)$ gives the bound from the heat of $B(x_h,h)$ at distance
-at most $6h$, by the Euclidean Gaussian kernel on the torus. This also
-justifies use of a positive continuous representative for the log.
+at most $6h$. Indeed for $y\in B(x_h,6h)$ and $z'\in B(x_h,h)$
+one term of the periodized heat kernel is at least
+\[
+ (4\pi h^2t)^{-d/2}\exp(-49/(4t))\ge c_d h^{-d}.
+\]
+Integration over the source ball cancels $h^{-d}$. The other factors
+are bounded below uniformly for $1\le t\le2$ and $0<s\le1$. This
+absorbs the additive $s$ in the inhomogeneous estimate even when the
+discount is at the floor. Elliptic regularity and positivity give a
+continuous representative for the logarithm.
 
-Chaining the balls gives oscillation $C(\dist(y,y')+h)$ for the scaled log
-between $y$ and $y'$. The $L^2$ contraction and the local ratio bound give
+Along a shortest geodesic from $y$ to $y'$ take at most
+$2+\dist(y,y')/h$ steps of length at most $h$. Each costs at most
+$h\log C$ in the scaled logarithm, so
+\[
+ |h\log w(y)-h\log w(y')|\le C'(\dist(y,y')+h).
+\] The $L^2$ contraction and the local ratio bound give
 $\sup w\le C h^{-d/2}$. Conversely $\ip{w}{\phi}=\ip{f}{\phi}\ge\exp(-C/h)$
 by Lemma~\ref{lem:pre} at zero discount, so the log is uniformly bounded.
 A finite-net argument gives uniform convergence after extraction, to a
@@ -65,7 +77,7 @@ Let $\Pi=JJ^*$. For $\|g\|_2\le1$ the form bound above and the Poincaré
 inequality on cubes give
 \begin{equation}\label{eq:compression}
   \|(I-\Pi)R g\|_2\le C\ell\|\nabla R g\|_2
-                    \le C\ell\sqrt{E_0+\lambda}/h=o(1).
+                    \le C\ell\sqrt{E_0+s}/h=o(1).
 \end{equation}
 Consequently $\|R-\Pi R\Pi\|=o(1)$. For any union $D$ of cells indexed by
 $S$, $\|M_S\|$ is the norm of the compression of $\Pi R\Pi$ to $D$.

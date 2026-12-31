@@ -7,7 +7,7 @@ definite. Put
   D_i=(\det A_i)^{-1/2},\qquad \kappa_*=\min_i\kappa_i .
 \]
 Define unit probes $g_i$ by restricting
-$h^{-d/4}G_i((x-x_i)/\sqrt h)$ to $U_i=B(x_i,(h+\lambda)^{1/4})$ and
+$h^{-d/4}G_i((x-x_i)/\sqrt h)$ to $U_i=B(x_i,(h+s)^{1/4})$ and
 normalizing, with
 \[
          G_i(y)=(\det A_i/\pi^d)^{1/4}\ee^{-y\cdot A_i y/2}.
@@ -21,20 +21,25 @@ Write $d_i(x)$ for the infimum of the path integral in \eqref{eq:dom}
 over paths from $x_i$ to $x$.
 
 \begin{thm}[All relative scales]\label{thm:finite}
-Use the effective discount from Section~\ref{sec:matrix}.
-For each $i$ form $r_{ij}=-h\log M(\lambda)_{ij}$ and
+Use $s=\max(\lambda,\exp(-1/h^2))$ throughout the construction of
+the probes and the two matrices. The observables on the left sides of
+the conclusions are those at the input discount $\lambda$.
+For each $i$ form $r_{ij}=-h\log M(s)_{ij}$ and
 $S_i(t)=\{j:r_{ij}\le t\}$. Define
 \begin{equation}\label{eq:fheight}
        B_i=\inf_{t\ge0}\left\{t+
-              \frac{1}{\|M(\lambda)_{S_i(t)}\|_{\op}}-1\right\}.
+              \frac{1}{\|M(s)_{S_i(t)}\|_{\op}}-1\right\}.
 \end{equation}
+An empty $S_i(t)$ contributes $+\infty$, as in \eqref{eq:prescription}.
+It suffices to test the distinct entry levels $r_{ij}$, since between
+successive levels the set is fixed and only the linear term increases.
 Then
 \[
    z(x_i)=B_i+o(1),\qquad z(x)=\min_i(B_i+d_i(x))+o(1)
 \]
 uniformly. For masses let $a$ be any minimizing nonnegative unit vector for
 \begin{equation}\label{eq:fmass}
-  \ip{a}{(M(h\lambda/2)^{-1}-I)a}
+  \ip{a}{(M(hs/2)^{-1}-I)a}
        +\sum_i a_i^2\log(a_i^2/D_i).
 \end{equation}
 For every fixed $q>0$ one has weakly
@@ -99,7 +104,7 @@ Rescaling back proves \eqref{eq:low}, also for sequences by extraction.
 
 \subsection{Profile proof}
 Apply Theorem~\ref{thm:abstract} with $U_h=\bigcup U_i$ and $f$ the indicator
-of $B(x_i,h)$. We have $\|QR^{1/2}\|^2=O(\sqrt{h+\lambda})$ by the same
+of $B(x_i,h)$. We have $\|QR^{1/2}\|^2=O(\sqrt{h+s})$ by the same
 estimate as in Section~\ref{sec:height}. Along any sequence extract uniform
 limits of $z$ and of $-h\log R f$, denoted by $u,r$.
 The cell logarithms $r_{ij}$ tend to $r(x_j)$. To see this, set
@@ -115,12 +120,12 @@ establish the claim. Use $r_{ij}$ on $U_j$ and $r$ elsewhere for $r_h$
 in the restricted version of Theorem~\ref{thm:abstract}.
 
 We must compare the norm on a union $U_S=\bigcup_{j\in S}U_j$ with that
-on the selected probes. If $\lambda/h\to0$, then
+on the selected probes. If $s/h\to0$, then
 $\|(I-JJ^*)R\|\to0$. Indeed vectors $R w$ for $\|w\|\le1$ have $A$-energy
-at most $\lambda$, so apply \eqref{eq:low} after normalization whenever
+at most $s$, so apply \eqref{eq:low} after normalization whenever
 their norms are bounded below. This gives operator norm approximation
-on all unions. Otherwise take a subsequence with $\lambda/h$ bounded
-below. Write $c_S=(h/\lambda)\min_{i\in S}(\kappa_i-\kappa_*)$ for nonempty
+on all unions. Otherwise take a subsequence with $s/h$ bounded
+below. Write $c_S=(h/s)\min_{i\in S}(\kappa_i-\kappa_*)$ for nonempty
 $S$. By \eqref{eq:harmonic},
 \[
   \ip{v}{R^{-1}v}\ge(1-o(1))\|v\|^2+c_S\|\one_{U_S}v\|^2,
@@ -146,7 +151,7 @@ profile part of the theorem.
 
 
 \subsection{Mass proof}
-Set $\tau=h\lambda/2$. Comparison with the normalized density proportional
+Set $\tau=hs/2$. Comparison with the normalized density proportional
 to $\exp(-\dist(x,Z)^2/h)$ gives the estimate
 \[
  \Ent(v^2)+\tfrac d2\log h\ge -C-C\ip{v}{Av}/h
@@ -175,8 +180,8 @@ For other powers one needs domination of the true nonlinear state.
 Here are details. In coordinates scaled by $\sqrt h$, set $f=h^{d/4}\psi$.
 The equation is
 \[
-   -\Delta_y f+(V/h)f+\lambda f\log f=C_h f,\qquad
-   C_h=E_0/h+(\lambda/2)\big(\cF(\psi)+\tfrac d2\log h\big)=O(1).
+   -\Delta_y f+(V/h)f+s f\log f=C_h f,\qquad
+   C_h=E_0/h+(s/2)\big(\cF(\psi)+\tfrac d2\log h\big)=O(1).
 \]
 The bound $-\Delta_y f\le C(f+1)$ gives a uniform supremum bound by the
 local subsolution inequality, or the mean value inequality for
@@ -192,13 +197,16 @@ Indeed factor out the nearest term and bound
 $t\ee^{-bt/h}\le C_b h\ee^{-bt/(2h)}$ for the squared-distance excess $t$.
 Consequently
 \[
- -h\Delta_x P/P+V/h+\lambda\log P
-      \ge(c-4b^2-\lambda b)r^2/h-C_b .
+ -h\Delta_x P/P+V/h+s\log P
+      \ge(c-4b^2-s b)r^2/h-C_b .
 \]
 Choose $b>0$ small and $L$ large. This is greater than $C_h$ outside
 $r\le L\sqrt h$. A maximum of $f/P$ with value at least one cannot occur
-there by the equation and the second derivative test. Hence
-$f\le C\exp(-br^2/h)$ everywhere. The normalized ground state at zero
+there. Indeed at such a maximum $\Delta_x f/f\le\Delta_x P/P$
+and $\log f\ge\log P$, forcing $C_h>C_h$ in the rescaled equation
+since $\Delta_y=h\Delta_x$. Inside the remaining region
+$P\ge\exp(-bL^2)$, so the uniform bound on $f$ controls the maximum
+ratio there as well. Hence $f\le C\exp(-br^2/h)$ everywhere. The normalized ground state at zero
 discount obeys the same bound. Local Gaussian convergence and domination now
 give weights proportional to
 $a_i^q\int G_i^q=C_{q,d}a_i^qD_i^{1-q/2}$. The denominator stays bounded

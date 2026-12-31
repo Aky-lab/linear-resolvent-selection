@@ -1,6 +1,6 @@
 # A linear resolvent for vanishing discount and viscosity
 
-[Preprint v1.1](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
+[Preprint v1.2](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
 
 A compression of a linear Schrödinger resolvent recovers the asymptotic spatial profile and concentration law for arbitrary vanishing discounts, including zero. The formulas use exact spectral data and make no fixed-precision stability claim.
 
@@ -10,7 +10,7 @@ AI agents developed the arguments and wrote the manuscript under Akram Younso’
 
 ## Verification
 
-Run `python check.py` with NumPy for a strict example of the compression comparison used in Theorem 4.2. The script illustrates the direction of the inequality. The general estimate is proved in the text.
+Run `python check.py` with NumPy for a strict example of the compression comparison used in Theorem 4.2. It also tests the constrained energy minimum on a subspace that the operator does not preserve, including at zero input discount. The general estimate is proved in the text.
 
 ## Rebuild the PDF
 

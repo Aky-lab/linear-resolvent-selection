@@ -1,7 +1,7 @@
 \section{Recovering the concentration law}\label{sec:mass}
 
 This part is variational and does not use sparsity of the critical image.
-Let $\tau=h\lambda/2$, and write $\Ent(v^2)=\int v^2\log v^2$. For a real
+Let $\tau=hs/2$, and write $\Ent(v^2)=\int v^2\log v^2$. For a real
 unit vector in the form domain put
 \[
            \cF(v)=\ip{v}{Av}/\tau+\Ent(v^2).
@@ -12,7 +12,7 @@ The following two identities give the link to \eqref{eq:massobjective}.
      &=\frac{h^2}{\tau}\int\psi^2|\nabla(v/\psi)|^2
               +\KL(v^2\dd x\Vert\psi^2\dd x),\label{eq:freeid}\\
  \ip{a}{M^{-1}a}
-     &=\min_{J^*w=a}\{\|w\|_2^2+\ip{w}{Aw}/\lambda\}.\label{eq:schur}
+     &=\min_{J^*w=a}\{\|w\|_2^2+\ip{w}{Aw}/s\}.\label{eq:schur}
 \end{align}
 Here $\KL$ denotes relative entropy. For the first identity,
 $A\psi+\tau\log(\psi^2)\psi$ is a constant multiple of $\psi$ by
@@ -56,7 +56,7 @@ Let $a$ be any $o(1)$-minimizer and take the exact lift $w$ in
 \eqref{eq:schur}. As both discrete terms are nonnegative,
 \[
   1\le\|w\|_2^2\le1+O(h|\log h|),\qquad
-   \ip{w}{Aw}\le C h\lambda|\log h| .
+   \ip{w}{Aw}\le C hs|\log h| .
 \]
 Thus $\|\nabla w\|_2^2\le C h^{-1}(1+|\log h|)$, and
 $w-\Pi w=w-Ja$ has $L^2$ norm $O(h^{3/2}\sqrt{1+|\log h|})$.
